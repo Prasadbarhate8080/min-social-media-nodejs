@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="profile.style.css">
+</head>
+
+<body>
+    <div id="logout">
+        <a class="logout" href="/logout">Logout</a>
+    </div>
+    <h1 class="name">Hello, <%= user.name %>
+    </h1>
+    <span>You can create new user</span>
+    <form action="/post" method="post">
+        <textarea name="content" class="textarea">whats on your mind ?</textarea>
+        <input class="submit" type="submit" value="Create New Post">
+    </form>
+    <div class="your-post">Your Posts</div>
+    <div class="post-container">
+       
+        
+        <% user.posts.reverse().forEach(function(post){ %>
+            <div class="post">
+                <div class="username">@<%= user.username %></div>
+                <div class="post-message">
+                    <%= post.content %>
+                </div>
+                <small>4 likes</small>
+                <div class="like-edit">
+                    <a class="like" href="/likes/<%= post._id %>">Like</a>
+                    <a class="edit">edit</a>
+                </div>
+    
+            </div>
+        <% }) %>
+    </div>
+</body>
+
+</html>
